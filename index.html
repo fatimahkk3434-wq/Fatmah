@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مبادرة اعتزاز - الروضة الخامسة</title>
+<style>
+  :root {
+    --bg-dark: #071911;
+    --bg-card: #0d281c;
+    --bg-card-hover: #133827;
+    --border-gold: rgba(212, 175, 55, 0.35);
+    --gold: #e5c158;
+    --gold-bright: #f4d06f;
+    --green-accent: #137a4e;
+    --text-main: #ffffff;
+    --text-muted: #b7cfc2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(19, 122, 78, 0.16) 0%, transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(229, 193, 88, 0.08) 0%, transparent 45%);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+  }
+
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 25, 17, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-gold);
+  }
+
+  .brand-row {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .logo-group { display: flex; align-items: center; gap: 8px; }
+
+  .badge-pill {
+    background: #ffffff;
+    color: #071911;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge-pill span.sub {
+    font-size: 10px;
+    color: #137a4e;
+    display: block;
+    line-height: 1;
+  }
+
+  .counter-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-links {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 8px 14px 12px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .nav-links a.active, .nav-links a:hover {
+    color: var(--gold-bright);
+    background: rgba(229, 193, 88, 0.12);
+  }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 18px 16px; }
+
+  .ministry-strip {
+    background: #ffffff;
+    color: #071911;
+    border-radius: 999px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .ministry-strip .dot {
+    width: 10px;
+    height: 10px;
+    background: #137a4e;
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 8px;
+  }
+
+  .school-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 22px 18px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .school-card h2 { color: var(--gold-bright); font-size: 22px; margin-bottom: 8px; }
+
+  .tag-pill {
+    display: inline-block;
+    background: rgba(19, 122, 78, 0.35);
+    border: 1px solid rgba(229, 193, 88, 0.4);
+    color: var(--gold-bright);
+    padding: 4px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .leader-box {
+    background: rgba(7, 25, 17, 0.65);
+    border: 1px solid rgba(229, 193, 88, 0.22);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: right;
+  }
+
+  .leader-box .role { font-size: 12px; color: var(--text-muted); display: block; }
+  .leader-box .name { font-size: 16px; font-weight: 700; color: #ffffff; }
+
+  .leader-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(229, 193, 88, 0.14);
+    border: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .hero { text-align: center; padding: 16px 10px 28px; }
+
+  .hero-title-big {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+  }
+
+  .hero h1 { font-size: 23px; margin-bottom: 12px; color: #ffffff; }
+  .hero p { color: var(--text-muted); font-size: 15px; max-width: 620px; margin: 0 auto 22px; }
+
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #f4d06f, #d4af37);
+    color: #071911;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-outline {
+    background: var(--bg-card);
+    color: #ffffff;
+    border: 1px solid var(--border-gold);
+    padding: 13px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .flag-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 32px;
+  }
+
+  .flag-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .breeze-badge {
+    background: rgba(7, 25, 17, 0.7);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .flag-stage {
+    background: rgba(7, 25, 17, 0.65);
+    border-radius: 16px;
+    padding: 24px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .saudi-flag-wrap { display: flex; align-items: flex-start; }
+
+  .pole {
+    width: 7px;
+    height: 175px;
+    background: linear-gradient(to right, #c59b27, #f4d06f, #a8821c);
+    border-radius: 4px;
+  }
+
+  .flag-cloth {
+    width: 245px;
+    height: 148px;
+    background: linear-gradient(110deg, #006c35 0%, #008240 45%, #005c2d 100%);
+    border-radius: 4px 0 0 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    animation: wave 3.5s ease-in-out infinite;
+    transform-origin: right center;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: perspective(500px) rotateY(0deg) skewY(0deg); }
+    50% { transform: perspective(500px) rotateY(6deg) skewY(-1.5deg); }
+  }
+
+  .shahada {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .sword { width: 120px; height: 3px; background: #ffffff; position: relative; border-radius: 2px; }
+  .sword::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: -4px;
+    width: 3px;
+    height: 11px;
+    background: #ffffff;
+  }
+
+  .flag-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .flag-footer strong { color: var(--gold-bright); font-size: 16px; }
+
+  .section-head { text-align: center; margin: 34px 0 18px; }
+  .section-head h2 { font-size: 26px; color: #ffffff; margin-top: 6px; }
+  .section-head h2 span { color: var(--gold-bright); }
+  .section-head p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+
+  .quote-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .quote-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+
+  .slide-counter {
+    background: rgba(7, 25, 17, 0.8);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  .quote-title { color: var(--gold-bright); font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+  .quote-body { color: #eef7f2; font-size: 16px; min-height: 75px; margin-bottom: 18px; }
+
+  .slider-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px; }
+
+  .arrow-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(7, 25, 17, 0.8);
+    border: 1px solid var(--border-gold);
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .dots { display: flex; gap: 6px; }
+  .dots span { width: 10px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.25); }
+  .dots span.active { width: 24px; background: var(--gold-bright); }
+
+  .quote-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-green {
+    background: var(--green-accent);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+
+  .sector-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    padding: 26px 18px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .sector-card:hover { background: var(--bg-card-hover); }
+  .gold-line { width: 36px; height: 3px; background: var(--gold-bright); margin: 0 auto 14px; border-radius: 2px; }
+  .sector-card h3 { font-size: 19px; margin-bottom: 6px; color: #ffffff; }
+  .sector-card p { font-size: 13px; color: var(--text-muted); }
+  .sector-salute { margin-top: 10px; font-size: 12px; color: var(--gold-bright); font-weight: 700; }
+
+  .wall-form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 22px 18px;
+    margin-bottom: 20px;
+  }
+
+  .wall-form-card h3 { font-size: 18px; margin-bottom: 16px; color: #ffffff; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #e6f2ec; }
+
+  .form-group input, .form-group textarea {
+    width: 100%;
+    background: rgba(7, 25, 17, 0.75);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .btn-submit-full {
+    width: 100%;
+    background: linear-gradient(135deg, #168f5c, #0f6842);
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .wall-post {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .post-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .author-info { display: flex; align-items: center; gap: 10px; }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(19, 122, 78, 0.45);
+    border: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--gold-bright);
+    flex-shrink: 0;
+  }
+
+  .author-name { font-weight: 800; font-size: 15px; color: #ffffff; }
+  .author-role { font-size: 12px; color: #4ad295; }
+
+  .pin-badge {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(7, 25, 17, 0.7);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .post-body {
+    border-right: 3px solid var(--gold-bright);
+    padding-right: 12px;
+    color: #eef7f2;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .like-btn {
+    background: rgba(7, 25, 17, 0.85);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-bright);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .card-preview {
+    background: linear-gradient(145deg, #0b261a, #06150e);
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 26px 20px;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .card-preview .card-top-tag { color: var(--gold-bright); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .card-preview h3 { font-size: 22px; color: #ffffff; margin-bottom: 12px; }
+  .card-preview p { color: #dcebe3; font-size: 15px; margin-bottom: 18px; }
+
+  .card-preview .card-sign {
+    border-top: 1px solid rgba(229, 193, 88, 0.25);
+    padding-top: 12px;
+    color: var(--gold-bright);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #137a4e;
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    display: none;
+    z-index: 2000;
+  }
+</style></style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-header">
+    <div class="brand-row">
+      <div class="logo-group">
+        <div class="badge-pill">
+          <span>اعتزاز</span>
+          <span class="sub">EATIZAZ</span>
+        </div>
+        <div class="badge-pill">
+          <span>وزارة التعليم</span>
+        </div>
+      </div>
+      <div class="counter-pill">
+        <span>🇸🇦</span>
+        <span id="topCounter">1,447</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#boards">لوحات اعتزاز</a>
+      <a href="#sectors">حماة الوطن</a>
+      <a href="#wall">جدار الفخر</a>
+      <a href="#card-maker">صمم بطاقتك</a>
+    </nav>
+  </header>
+
+  <main class="container" id="home">
+    <!-- School Banner -->
+    <div class="ministry-strip">
+      <div><span class="dot"></span>الروضة الخامسة - الثقافة المؤسسية</div>
+      <div style="color:#137a4e;">وزارة التعليم</div>
+    </div>
+
+    <!-- School & Leadership Card -->
+    <section class="school-card">
+      <h2>🏫 الروضة الخامسة</h2>
+      <div class="tag-pill">مبادرة اعتزاز الوطنية</div>
+
+      <div class="leader-box">
+        <div>
+          <span class="role">مبادرة سفيرة الثقافة المؤسسية</span>
+          <span class="name">أ. فاطمة ناحي العنزي</span>
+        </div>
+        <div class="leader-icon">🎖️</div>
+      </div>
+
+      <div class="leader-box">
+        <div>
+          <span class="role">مديرة الروضة الخامسة</span>
+          <span class="name">أ. سميرة عايد الرويلي</span>
+        </div>
+        <div class="leader-icon">🌟</div>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-title-big">يا مال العِز</div>
+      <h1>يا أبطال الوطن وشعبه.. حُماة الأرض والعقيدة</h1>
+      <p>منصة وطنية تفاعلية من الروضة الخامسة تُمجّد بطولات وتضحيات جنودنا البواسل المرابطين على الثغور، وتُخلّد اعتزاز منسوبات وأطفال الروضة بأسود الميدان وصقور الجو.</p>
+      <div class="hero-actions">
+        <a href="#card-maker" class="btn-gold">🎨 صمّم بطاقة اعتزاز</a>
+        <a href="#wall" class="btn-outline">✍️ أرسل رسالة فخر</a>
+        <a href="https://youtu.be/uDyfHqowG68?si=zybxg2mlbLPiH2Ua" target="_blank" rel="noopener noreferrer" class="btn-outline">🎵 أنشودة سارعي</a>
+      </div>
+    </section>
+
+    <!-- Waving Flag Card -->
+    <section class="flag-card">
+      <div class="flag-top">
+        <div>🟢 راية التوحيد تخفق عالياً</div>
+        <div class="breeze-badge">نسيم: معتدل 🍃</div>
+      </div>
+      <div class="flag-stage">
+        <div class="saudi-flag-wrap">
+          <div class="pole"></div>
+          <div class="flag-cloth">
+            <div class="shahada">لا إله إلا الله محمد رسول الله</div>
+            <div class="sword"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flag-footer">
+        <span>تحايا الفخر المرسلة للجنود:</span>
+        <strong id="flagCounter">1,447</strong>
+      </div>
+    </section>
+
+    <!-- Quotes Slider Section -->
+    <section id="boards">
+      <div class="section-head">
+        <div class="tag-pill">لوحات مبادرة اعتزاز</div>
+        <h2>كلماتٌ تليق بـ <span>حُماة الوطن</span></h2>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-top">
+          <div class="leader-icon">⚓</div>
+          <div class="slide-counter" id="slideCount">1 / 5</div>
+        </div>
+        <div class="quote-title" id="quoteTitle">يا أبطال الوطن وشعبه</div>
+        <div class="quote-body" id="quoteText">
+          في ميادين الشرف والبطولة، تقفون سداً منيعاً لحماية الوطن ومقدساته، وبكم يشمخ المجد وتزهو الراية.
+        </div>
+        <div class="slider-controls">
+          <button class="arrow-btn" onclick="prevQuote()">→</button>
+          <div class="dots" id="quoteDots"></div>
+          <button class="arrow-btn" onclick="nextQuote()">←</button>
+        </div>
+        <div class="quote-actions">
+          <button class="btn-outline" onclick="copyQuote()">📋 نسخ العبارة</button>
+          <button class="btn-green" onclick="useQuoteInCard()">🎨 صممها كبطاقة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sectors Section -->
+    <section id="sectors">
+      <div class="section-head">
+        <div class="tag-pill">درع الوطن الحصين</div>
+        <h2>قطاعات <span>العز والبطولة</span></h2>
+        <p>المس كل بطاقة لتوجيه تحية فخر واعتزاز خاصة لكل قطاع</p>
+      </div>
+
+      <div class="sectors-grid">
+        <div class="sector-card" onclick="saluteSector(this, 'القوات البرية الملكية')">
+          <div class="gold-line"></div>
+          <h3>القوات البرية الملكية</h3>
+          <p>أسود الميدان وحماة الحدود</p>
+          <div class="sector-salute">اضغط لتوجيه تحية 🇸🇦</div>
+        </div>
+        <div class="sector-card" onclick="saluteSector(this, 'القوات الجوية الملكية')">
+          <div class="gold-line"></div>
+          <h3>القوات الجوية الملكية</h3>
+          <p>صقور السماء ونسور الوطن</p>
+          <div class="sector-salute">اضغط لتوجيه تحية 🇸🇦</div>
+        </div>
+        <div class="sector-card" onclick="saluteSector(this, 'القوات البحرية الملكية')">
+          <div class="gold-line"></div>
+          <h3>القوات البحرية الملكية</h3>
+          <p>فرسان البحار وحماة السواحل</p>
+          <div class="sector-salute">اضغط لتوجيه تحية 🇸🇦</div>
+        </div>
+        <div class="sector-card" onclick="saluteSector(this, 'قوات الدفاع الجوي')">
+          <div class="gold-line"></div>
+          <h3>قوات الدفاع الجوي</h3>
+          <p>السدّ المنيع في سماء الوطن</p>
+          <div class="sector-salute">اضغط لتوجيه تحية 🇸🇦</div>
+        </div>
+        <div class="sector-card" onclick="saluteSector(this, 'المديرية العامة لحرس الحدود')">
+          <div class="gold-line"></div>
+          <h3>المديرية العامة لحرس الحدود</h3>
+          <p>العيون الساهرة على الثغور</p>
+          <div class="sector-salute">اضغط لتوجيه تحية 🇸🇦</div>
+        </div>
+        <div class="sector-card" onclick="saluteSector(this, 'وزارة الحرس الوطني')">
+          <div class="gold-line"></div>
+          <h3>وزارة الحرس الوطني</h3>
+          <p>عزوة الوطن وسند الميدان</p>
+          <div class="sector-salute">اضغط لتوجيه تحية 🇸🇦</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pride Wall Section -->
+    <section id="wall">
+      <div class="section-head">
+        <div class="tag-pill">رسائل من القلب</div>
+        <h2>جدار <span>الفخر والاعتزاز</span></h2>
+      </div>
+
+      <div class="wall-form-card">
+        <h3>✍️ اكتب كلمة شكر لجنود الوطن</h3>
+        <div class="form-group">
+          <label>الاسم الكريم *</label>
+          <input type="text" id="senderName" placeholder="اكتب اسمك...">
+        </div>
+        <div class="form-group">
+          <label>الصفة أو الجهة (اختياري)</label>
+          <input type="text" id="senderRole" placeholder="مثال: معلمة / ولي أمر / طفل بالروضة الخامسة">
+        </div>
+        <div class="form-group">
+          <label>رسالة الاعتزاز *</label>
+          <textarea id="senderMsg" rows="3" placeholder="اكتب دعاءك أو رسالة فخرك لجنودنا البواسل..."></textarea>
+        </div>
+        <button class="btn-submit-full" onclick="addWallPost()">نشر الرسالة على الجدار 🇸🇦</button>
+      </div>
+
+      <div id="postsList">
+        <!-- Pinned Post 1 -->
+        <div class="wall-post">
+          <div class="post-header">
+            <div class="author-info">
+              <div class="avatar">ف</div>
+              <div>
+                <div class="author-name">أ. فاطمة ناحي العنزي</div>
+                <div class="author-role">سفيرة الثقافة المؤسسية - الروضة الخامسة</div>
+              </div>
+            </div>
+            <div class="pin-badge">مثبّت • مبادرة الروضة</div>
+          </div>
+          <div class="post-body">
+            يا مال العز يا أبطال الوطن.. من صرح العلم الروضة الخامسة نبعث لكم أسمى آيات الفخر والاعتزاز، حفظكم الله وسدّد خطاكم في كل ميدان.
+          </div>
+          <button class="like-btn" onclick="likePost(this)">🇸🇦 فخر واعتزاز (<span>94</span>)</button>
+        </div>
+
+        <!-- Pinned Post 2 -->
+        <div class="wall-post">
+          <div class="post-header">
+            <div class="author-info">
+              <div class="avatar">س</div>
+              <div>
+                <div class="author-name">أ. سميرة عايد الرويلي</div>
+                <div class="author-role">مديرة الروضة الخامسة</div>
+              </div>
+            </div>
+            <div class="pin-badge">مثبّت • إدارة الروضة</div>
+          </div>
+          <div class="post-body">
+            تحية إجلال وتقدير لجنودنا البواسل المرابطين على الثغور، نفخر بتضحياتكم وبطولاتكم التي تصون أمن الوطن واستقراره.
+          </div>
+          <button class="like-btn" onclick="likePost(this)">🇸🇦 فخر واعتزاز (<span>88</span>)</button>
+        </div>
+
+        <!-- Post 3 -->
+        <div class="wall-post">
+          <div class="post-header">
+            <div class="author-info">
+              <div class="avatar">م</div>
+              <div>
+                <div class="author-name">منسوبات وأطفال الروضة الخامسة</div>
+                <div class="author-role">مبادرة الثقافة المؤسسية - اعتزاز</div>
+              </div>
+            </div>
+            <div class="pin-badge">منذ ساعة</div>
+          </div>
+          <div class="post-body">
+            نردّدها في اصطفافنا الصباحي وكل حين: يا اللّي على عزّ الوطن ساهرين، جزاكم الله عن الإسلام والمسلمين خير الجزاء.
+          </div>
+          <button class="like-btn" onclick="likePost(this)">🇸🇦 فخر واعتزاز (<span>76</span>)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card Maker Section -->
+    <section id="card-maker">
+      <div class="section-head">
+        <div class="tag-pill">إهداء تذكاري</div>
+        <h2>صمّم <span>بطاقتك الوطنية</span></h2>
+      </div>
+
+      <div class="wall-form-card">
+        <div class="form-group">
+          <label>اكتب اسمك ليظهر على البطاقة</label>
+          <input type="text" id="cardOwnerInput" value="أ. فاطمة ناحي العنزي" oninput="updateCardPreview()">
+        </div>
+        <div class="form-group">
+          <label>نص الإهداء</label>
+          <textarea id="cardTextInput" rows="2" oninput="updateCardPreview()">دمتم فخراً للوطن ودرعاً حصيناً لأمنه واستقراره، حفظكم الله يا حماة الوطن.</textarea>
+        </div>
+
+        <div class="card-preview" id="cardPreviewBox">
+          <div class="card-top-tag">🇸🇦 مبادرة اعتزاز • الروضة الخامسة</div>
+          <h3>تحية فخر واعتزاز لحُماة الوطن</h3>
+          <p id="previewText">دمتم فخراً للوطن ودرعاً حصيناً لأمنه واستقراره، حفظكم الله يا حماة الوطن.</p>
+          <div class="card-sign">
+            إهداء: <span id="previewOwner">أ. فاطمة ناحي العنزي</span><br>
+            <small style="color:#b7cfc2;">سفيرة الثقافة المؤسسية | بإشراف مديرة الروضة: أ. سميرة عايد الرويلي</small>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; text-align:center;">
+          <button class="btn-gold" onclick="copyCardText()">📋 نسخ نص البطاقة للمشاركة</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastBox">تم بنجاح!</div>
+
+<script>
+  let totalSalutes = 1447;
+
+  const quotes = [
+    {
+      title: "يا أبطال الوطن وشعبه",
+      text: "في ميادين الشرف والبطولة، تقفون سداً منيعاً لحماية الوطن ومقدساته، وبكم يشمخ المجد وتزهو الراية."
+    },
+    {
+      title: "حُماة الأرض والعقيدة",
+      text: "بقلوب يملؤها الفخر، ندعو الله أن يحفظ جنودنا البواسل المرابطين على الحدود ويثبّت أقدامهم."
+    },
+    {
+      title: "فخرٌ نغرسه في أجيالنا",
+      text: "في الروضة الخامسة نغرس في قلوب أطفالنا حب الوطن والاعتزاز بتضحيات أبطاله الأوفياء."
+    },
+    {
+      title: "دمت شامخاً يا وطني",
+      text: "تحت راية التوحيد، يتجدد العهد والولاء لقيادتنا الرشيدة ولرجال أمننا وجنودنا الأبطال."
+    },
+    {
+      title: "أرواحنا فداءٌ للوطن",
+      text: "سلامٌ على العيون الساهرة التي تحرس أمننا ليلاً ونهاراً، لكم منا كل الدعاء والتقدير."
+    }
+  ];
+
+  let currentSlide = 0;
+
+  function showToast(msg) {
+    const t = document.getElementById("toastBox");
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 2500);
+  }
+
+  function incrementCounter() {
+    totalSalutes++;
+    const formatted = totalSalutes.toLocaleString("en-US");
+    document.getElementById("topCounter").textContent = formatted;
+    document.getElementById("flagCounter").textContent = formatted;
+  }
+
+  function renderQuote() {
+    document.getElementById("slideCount").textContent = `${currentSlide + 1} / ${quotes.length}`;
+    document.getElementById("quoteTitle").textContent = quotes[currentSlide].title;
+    document.getElementById("quoteText").textContent = quotes[currentSlide].text;
+
+    const dotsWrap = document.getElementById("quoteDots");
+    dotsWrap.innerHTML = "";
+    quotes.forEach((_, idx) => {
+      const s = document.createElement("span");
+      if (idx === currentSlide) s.classList.add("active");
+      dotsWrap.appendChild(s);
+    });
+  }
+
+  function nextQuote() {
+    currentSlide = (currentSlide + 1) % quotes.length;
+    renderQuote();
+  }
+
+  function prevQuote() {
+    currentSlide = (currentSlide - 1 + quotes.length) % quotes.length;
+    renderQuote();
+  }
+
+  function copyQuote() {
+    navigator.clipboard.writeText(quotes[currentSlide].text);
+    showToast("تم نسخ العبارة بنجاح!");
+  }
+
+  function useQuoteInCard() {
+    document.getElementById("cardTextInput").value = quotes[currentSlide].text;
+    updateCardPreview();
+    document.getElementById("card-maker").scrollIntoView({ behavior: "smooth" });
+    showToast("تم نقل العبارة إلى بطاقتك!");
+  }
+
+  function saluteSector(el, name) {
+    incrementCounter();
+    el.querySelector(".sector-salute").textContent = "تم إرسال تحية الفخر ✅";
+    showToast(`تم توجيه تحية اعتزاز إلى ${name}`);
+  }
+
+  function likePost(btn) {
+    const span = btn.querySelector("span");
+    span.textContent = parseInt(span.textContent) + 1;
+    incrementCounter();
+  }
+
+  function addWallPost() {
+    const name = document.getElementById("senderName").value.trim();
+    const role = document.getElementById("senderRole").value.trim() || "مشارك في مبادرة الروضة الخامسة";
+    const msg = document.getElementById("senderMsg").value.trim();
+
+    if (!name || !msg) {
+      showToast("يرجى كتابة الاسم والرسالة أولاً");
+      return;
+    }
+
+    const initial = name.charAt(0);
+    const postHTML = `
+      <div class="wall-post">
+        <div class="post-header">
+          <div class="author-info">
+            <div class="avatar">${initial}</div>
+            <div>
+              <div class="author-name">${name}</div>
+              <div class="author-role">${role}</div>
+            </div>
+          </div>
+          <div class="pin-badge">الآن</div>
+        </div>
+        <div class="post-body">${msg}</div>
+        <button class="like-btn" onclick="likePost(this)">🇸🇦 فخر واعتزاز (<span>1</span>)</button>
+      </div>
+    `;
+
+    document.getElementById("postsList").insertAdjacentHTML("afterbegin", postHTML);
+    document.getElementById("senderName").value = "";
+    document.getElementById("senderRole").value = "";
+    document.getElementById("senderMsg").value = "";
+    incrementCounter();
+    showToast("تم نشر رسالتك على جدار الفخر!");
+  }
+
+  function updateCardPreview() {
+    const owner = document.getElementById("cardOwnerInput").value.trim() || "أ. فاطمة ناحي العنزي";
+    const text = document.getElementById("cardTextInput").value.trim();
+    document.getElementById("previewOwner").textContent = owner;
+    document.getElementById("previewText").textContent = text;
+  }
+
+  function copyCardText() {
+    const owner = document.getElementById("previewOwner").textContent;
+    const text = document.getElementById("previewText").textContent;
+    const full = `🇸🇦 مبادرة اعتزاز - الروضة الخامسة\n${text}\nإهداء: ${owner}\nسفيرة الثقافة المؤسسية | بإشراف مديرة الروضة: أ. سميرة عايد الرويلي`;
+    navigator.clipboard.writeText(full);
+    showToast("تم نسخ نص البطاقة!");
+  }
+
+  renderQuote();
+</script>
+</body>
+</html>
